@@ -158,7 +158,8 @@ func (rc *retryableHTTPClient) handleRequest(method, path string, body []byte) *
 
 // makeRequest
 func (rc *retryableHTTPClient) makeRequest(method, path string, body []byte) (*retryablehttp.Request, error) {
-	url := fmt.Sprintf("%s/%s%s", rc.HostURL, path, fmt.Sprintf("?api_key=%s", rc.APIKey))
+	// The API key travels only in the sts-api-key header: URLs end up in proxy access logs and error messages.
+	url := fmt.Sprintf("%s/%s", rc.HostURL, path)
 	var req *retryablehttp.Request
 	var err error
 	if body != nil {
@@ -176,7 +177,7 @@ func (rc *retryableHTTPClient) makeRequest(method, path string, body []byte) (*r
 	}
 
 	if err != nil {
-		return nil, fmt.Errorf("could not create request to %s/%s: %s", url, path, err)
+		return nil, fmt.Errorf("could not create request to %s: %s", url, err)
 	}
 
 	req.Header.Add("sts-api-key", rc.APIKey)

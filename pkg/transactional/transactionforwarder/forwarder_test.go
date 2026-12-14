@@ -48,7 +48,8 @@ func TestForwarder(t *testing.T) {
 					rejectAction.TransactionID, txMap)
 			}
 			assert.Equal(t, expectedPT.ActionID, rejectAction.ActionID)
-			assert.Contains(t, rejectAction.Reason, "/intake?api_key=my-test-api-key giving up after 5 attempt(s)")
+			assert.Contains(t, rejectAction.Reason, "/intake giving up after 5 attempt(s)")
+			assert.NotContains(t, rejectAction.Reason, "my-test-api-key")
 		}
 	}
 
